@@ -2,14 +2,12 @@
 # Author: John Vincent Y. Besinga
 # Remembers expenses in expenses.csv, cleans input and never crashes.
 
-
 def print_banner():
     """Print the banner once, at the start."""
     print("=" * 40)
     print("\t\tEXPENSE TRACKER")
     print("\tKnow where your money goes.")
     print("=" * 40)
-
 
 def print_menu():
     """Print the main menu."""
@@ -20,7 +18,6 @@ def print_menu():
     print("\t[3] Show total spent")
     print("\t[4] Exit")
 
-
 def print_footer(name):
     """Say goodbye to the user, then print the footer."""
     print(f"Goodbye, {name}!")
@@ -28,11 +25,9 @@ def print_footer(name):
     print("Made by: John Vincent Y. Besinga | Installment 7")
     print("=" * 40)
 
-
 def calculate_tax(subtotal, tax_percent):
     """Return the tax on a subtotal."""
     return subtotal * tax_percent / 100
-
 
 def size_message(amount):
     """Return the size message for an amount."""
@@ -45,7 +40,6 @@ def size_message(amount):
     else:
         return "  Small expense."
 
-
 def ask_number(prompt):
     """Ask until the user types a number. Return it as a float."""
     while True:
@@ -53,7 +47,6 @@ def ask_number(prompt):
             return float(input(prompt))
         except ValueError:
             print("  Please enter a number, e.g. 4.50")
-
 
 def load_expenses():
     """Read expenses.csv and return the list of expense records."""
@@ -73,14 +66,12 @@ def load_expenses():
         print("No saved expenses yet.")
     return expenses
 
-
 def save_expenses(expenses):
     """Rewrite expenses.csv with every expense."""
     file = open("expenses.csv", "w")
     for expense in expenses:
         file.write(f"{expense['item']},{expense['amount']},{expense['category']}\n")
     file.close()
-
 
 def add_expense(expenses):
     """Ask for one expense, add it, print its size message and save."""
@@ -92,7 +83,6 @@ def add_expense(expenses):
     print(size_message(amount))
     save_expenses(expenses)
 
-
 def show_expenses(expenses):
     """Print every expense, numbered."""
     if len(expenses) == 0:
@@ -102,7 +92,6 @@ def show_expenses(expenses):
         for expense in expenses:
             number += 1
             print(f"  {number}. {expense['item']} ({expense['category']}):\t${expense['amount']:.2f}")
-
 
 def show_total(expenses, tax_percent, budget):
     """Print the count, the totals and the budget verdict."""
@@ -123,7 +112,6 @@ def show_total(expenses, tax_percent, budget):
         print(f"  Careful: only ${left:.2f} left.")
     else:
         print(f"  Within budget. ${left:.2f} left.")
-
 
 def main():
     """Run the whole tracker."""
@@ -148,6 +136,5 @@ def main():
             print_footer(name)
         else:
             print("  Please choose 1, 2, 3 or 4.")
-
 
 main()
